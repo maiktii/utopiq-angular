@@ -1,0 +1,8 @@
+export interface Creditur{
+    name : string;
+    age : number;
+    job : string;
+    dp : number;
+    hargaMotor : number;
+    pendapatan : number;
+}

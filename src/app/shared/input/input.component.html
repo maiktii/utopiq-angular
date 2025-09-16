@@ -1,0 +1,44 @@
+<h2>Data Kreditur</h2>
+
+<form [formGroup]="formCreditur" (ngSubmit)="submissionOnClick()">
+  <label for="name">Nama :</label>
+  <input type="text" id="name" formControlName="name">
+  <div class="error" *ngIf="formCreditur.get('name')?.invalid && formCreditur.get('name')?.touched">
+    Nama wajib diisi.
+  </div>
+
+  <label for="usia">Usia :</label>
+  <input type="number" id="usia" formControlName="age">
+  <div class="error" *ngIf="formCreditur.get('age')?.errors?.['required'] && formCreditur.get('age')?.touched">
+    Usia wajib diisi.
+  </div>
+
+  <label for="pekerjaan">Pekerjaan :</label>
+  <input type="text" id="pekerjaan" formControlName="job">
+  <div class="error" *ngIf="formCreditur.get('job')?.invalid && formCreditur.get('job')?.touched">
+    Pekerjaan wajib diisi.
+  </div>
+
+  <label for="dp">Dp (Rp) :</label>
+  <input type="number" id="dp" formControlName="dp">
+  <div class="error" *ngIf="formCreditur.get('dp')?.invalid && formCreditur.get('dp')?.touched">
+    DP wajib diisi.
+  </div>
+
+  <label for="hargaMotor">Harga Motor (Rp):</label>
+  <input type="number" id="hargaMotor" formControlName="hargaMotor">
+  <div class="error" *ngIf="formCreditur.get('hargaMotor')?.invalid && formCreditur.get('hargaMotor')?.touched">
+    Harga Motor wajib diisi.
+  </div>
+
+  <label for="pendapatan">Pendapatan (Rp) :</label>
+  <input type="number" id="pendapatan" formControlName="pendapatan">
+  <div class="error" *ngIf="formCreditur.get('pendapatan')?.errors?.['required'] && formCreditur.get('pendapatan')?.touched">
+    Pendapatan wajib diisi.
+  </div>
+  <div class="error" *ngIf="formCreditur.get('pendapatan')?.errors?.['min'] && formCreditur.get('pendapatan')?.touched">
+    Pendapatan minimal Rp 30.000.000.
+  </div>
+
+  <button type="submit" [disabled]="formCreditur.invalid">Tambah Data</button>
+</form>
